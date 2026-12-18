@@ -103,6 +103,16 @@ let parallelFitNetwork =
 
 For small networks, the serial versions are usually faster.
 
+> **Performance note:** Parallel operations allocate many short-lived objects.
+> For allocation-heavy workloads, enable server garbage collection in your
+> application project so parallel operations can benefit more from it:
+>
+> ```xml
+> <PropertyGroup>
+>     <ServerGarbageCollection>true</ServerGarbageCollection>
+> </PropertyGroup>
+> ```
+
 To train a neural network, fit with multiple observations, for example by
 folding over a dataset:
 
