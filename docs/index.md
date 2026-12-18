@@ -9,7 +9,7 @@ A plug-and-play **neural networks** library written in **F#**!
 ## Installation
 
 ```bash
-dotnet add package Synapses --version 8.0.0-rc.1
+dotnet add package Synapses --version 8.0.0-rc.2
 ```
 
 The library targets `netstandard2.0`, so it can be used from .NET Framework,
