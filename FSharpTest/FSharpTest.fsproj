@@ -21,6 +21,7 @@
         <Compile Include="test\CustomizedNetworkTest.fs" />
         <Compile Include="test\PreprocessorTest.fs" />
         <Compile Include="test\StatisticsTest.fs" />
+        <Compile Include="test\ParallelNetworkTest.fs" />
         <Compile Include="test\ValidationTest.fs" />
         <Compile Include="Program.fs" />
     </ItemGroup>

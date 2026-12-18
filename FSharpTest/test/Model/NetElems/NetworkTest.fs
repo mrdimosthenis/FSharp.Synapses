@@ -46,7 +46,7 @@ type ``neuron tests``() =
 
     [<Fact>]
     let ``get output``() =
-        Network.output input network
+        Network.output input network false
         |> LazyList.map (sprintf "%f")
         |> LazyList.toList
         |> should equal
@@ -55,7 +55,7 @@ type ``neuron tests``() =
     [<Fact>]
     let ``get fed forward network``() =
         let (_, fedNetwork) =
-                    Network.fedForward input network
+                    Network.fedForward input network false
                     |> Utilities.lazyUnzip
         fedNetwork
         |> networkEq
@@ -74,7 +74,7 @@ type ``neuron tests``() =
     [<Fact>]
     let ``get fed forward inputs``() =
         let (inputs, _) =
-                    Network.fedForward input network
+                    Network.fedForward input network false
                     |> Utilities.lazyUnzip
         inputs
         |> LazyList.map
@@ -93,11 +93,11 @@ type ``neuron tests``() =
     let ``get back propagated network of large errors``() =
         let learnRate = 0.2
         let netExpOutput = LazyList.ofList [ 0.01; 0.99 ]
-        let revInputsWithLayers = Network.fedForward input network
+        let revInputsWithLayers = Network.fedForward input network false
         Network.backPropagated
                     learnRate
                     netExpOutput
-                    revInputsWithLayers
+                    revInputsWithLayers false
         |> networkEq
                 [[("sigmoid", ["0.099693"; "0.100000"; "0.099662"; "0.099324"]); ("sigmoid", ["0.099693"; "0.100000"; "0.099662"; "0.099324"]); ("sigmoid", ["0.099693"; "0.100000"; "0.099662"; "0.099324"]); ("sigmoid", ["0.099693"; "0.100000"; "0.099662"; "0.099324"])]; [("sigmoid", ["0.198714"; "0.199221"; "0.199221"; "0.199221"; "0.199221"]); ("sigmoid", ["0.198714"; "0.199221"; "0.199221"; "0.199221"; "0.199221"]); ("sigmoid", ["0.198714"; "0.199221"; "0.199221"; "0.199221"; "0.199221"]); ("sigmoid", ["0.198714"; "0.199221"; "0.199221"; "0.199221"; "0.199221"]); ("sigmoid", ["0.198714"; "0.199221"; "0.199221"; "0.199221"; "0.199221"])]; [("sigmoid", ["0.273860"; "0.282622"; "0.282622"; "0.282622"; "0.282622"; "0.282622"]); ("sigmoid", ["0.306899"; "0.304587"; "0.304587"; "0.304587"; "0.304587"; "0.304587"])]]
 
@@ -105,11 +105,11 @@ type ``neuron tests``() =
     let ``get back propagated network of small errors``() =
         let learnRate = 0.2
         let netExpOutput = LazyList.ofList [ 0.786; 0.785 ]
-        let revInputsWithLayers = Network.fedForward input network
+        let revInputsWithLayers = Network.fedForward input network false
         Network.backPropagated
                     learnRate
                     netExpOutput
-                    revInputsWithLayers
+                    revInputsWithLayers false
         |> networkEq
                 [[("sigmoid", ["0.100000"; "0.100000"; "0.100000"; "0.100000"]); ("sigmoid", ["0.100000"; "0.100000"; "0.100000"; "0.100000"]); ("sigmoid", ["0.100000"; "0.100000"; "0.100000"; "0.100000"]); ("sigmoid", ["0.100000"; "0.100000"; "0.100000"; "0.100000"])]; [("sigmoid", ["0.200001"; "0.200000"; "0.200000"; "0.200000"; "0.200000"]); ("sigmoid", ["0.200001"; "0.200000"; "0.200000"; "0.200000"; "0.200000"]); ("sigmoid", ["0.200001"; "0.200000"; "0.200000"; "0.200000"; "0.200000"]); ("sigmoid", ["0.200001"; "0.200000"; "0.200000"; "0.200000"; "0.200000"]); ("sigmoid", ["0.200001"; "0.200000"; "0.200000"; "0.200000"; "0.200000"])]; [("sigmoid", ["0.300022"; "0.300014"; "0.300014"; "0.300014"; "0.300014"; "0.300014"]); ("sigmoid", ["0.299988"; "0.299992"; "0.299992"; "0.299992"; "0.299992"; "0.299992"])]]
 
@@ -117,11 +117,11 @@ type ``neuron tests``() =
     let ``get back propagated network of zero errors``() =
         let learnRate = 0.2
         let netExpOutput = output
-        let revInputsWithLayers = Network.fedForward input network
+        let revInputsWithLayers = Network.fedForward input network false
         Network.backPropagated
                     learnRate
                     netExpOutput
-                    revInputsWithLayers
+                    revInputsWithLayers false
         |> networkEq
                 [ [ ("sigmoid", [ "0.100000"; "0.100000"; "0.100000"; "0.100000" ]);
                      ("sigmoid", [ "0.100000"; "0.100000"; "0.100000"; "0.100000" ]);
@@ -139,11 +139,11 @@ type ``neuron tests``() =
     let ``get back propagated network of large learning rate``() =
         let learnRate = 0.8
         let netExpOutput = LazyList.ofList [ 0.786; 0.785 ]
-        let revInputsWithLayers = Network.fedForward input network
+        let revInputsWithLayers = Network.fedForward input network false
         Network.backPropagated
                     learnRate
                     netExpOutput
-                    revInputsWithLayers
+                    revInputsWithLayers false
         |> networkEq
                 [[("sigmoid", ["0.100001"; "0.100000"; "0.100001"; "0.100001"]); ("sigmoid", ["0.100001"; "0.100000"; "0.100001"; "0.100001"]); ("sigmoid", ["0.100001"; "0.100000"; "0.100001"; "0.100001"]); ("sigmoid", ["0.100001"; "0.100000"; "0.100001"; "0.100001"])]; [("sigmoid", ["0.200003"; "0.200002"; "0.200002"; "0.200002"; "0.200002"]); ("sigmoid", ["0.200003"; "0.200002"; "0.200002"; "0.200002"; "0.200002"]); ("sigmoid", ["0.200003"; "0.200002"; "0.200002"; "0.200002"; "0.200002"]); ("sigmoid", ["0.200003"; "0.200002"; "0.200002"; "0.200002"; "0.200002"]); ("sigmoid", ["0.200003"; "0.200002"; "0.200002"; "0.200002"; "0.200002"])]; [("sigmoid", ["0.300086"; "0.300057"; "0.300057"; "0.300057"; "0.300057"; "0.300057"]); ("sigmoid", ["0.299951"; "0.299968"; "0.299968"; "0.299968"; "0.299968"; "0.299968"])]]
 
@@ -151,11 +151,11 @@ type ``neuron tests``() =
     let ``get back propagated network of zero learning rate``() =
         let learnRate = 0.0
         let netExpOutput = LazyList.ofList [ 0.786; 0.785 ]
-        let revInputsWithLayers = Network.fedForward input network
+        let revInputsWithLayers = Network.fedForward input network false
         Network.backPropagated
                     learnRate
                     netExpOutput
-                    revInputsWithLayers
+                    revInputsWithLayers false
         |> networkEq
                 [ [ ("sigmoid", [ "0.100000"; "0.100000"; "0.100000"; "0.100000" ]);
                      ("sigmoid", [ "0.100000"; "0.100000"; "0.100000"; "0.100000" ]);
@@ -177,7 +177,7 @@ type ``neuron tests``() =
                     learnRate
                     input
                     expOutput
-                    network
+                    network false
         |> networkEq
                 [[("sigmoid", ["0.099693"; "0.100000"; "0.099662"; "0.099324"]); ("sigmoid", ["0.099693"; "0.100000"; "0.099662"; "0.099324"]); ("sigmoid", ["0.099693"; "0.100000"; "0.099662"; "0.099324"]); ("sigmoid", ["0.099693"; "0.100000"; "0.099662"; "0.099324"])]; [("sigmoid", ["0.198714"; "0.199221"; "0.199221"; "0.199221"; "0.199221"]); ("sigmoid", ["0.198714"; "0.199221"; "0.199221"; "0.199221"; "0.199221"]); ("sigmoid", ["0.198714"; "0.199221"; "0.199221"; "0.199221"; "0.199221"]); ("sigmoid", ["0.198714"; "0.199221"; "0.199221"; "0.199221"; "0.199221"]); ("sigmoid", ["0.198714"; "0.199221"; "0.199221"; "0.199221"; "0.199221"])]; [("sigmoid", ["0.273860"; "0.282622"; "0.282622"; "0.282622"; "0.282622"; "0.282622"]); ("sigmoid", ["0.306899"; "0.304587"; "0.304587"; "0.304587"; "0.304587"; "0.304587"])]]
 
@@ -189,7 +189,7 @@ type ``neuron tests``() =
                     learnRate
                     input
                     expOutput
-                    network
+                    network false
         |> networkEq
                 [[("sigmoid", ["0.100000"; "0.100000"; "0.100000"; "0.100000"]); ("sigmoid", ["0.100000"; "0.100000"; "0.100000"; "0.100000"]); ("sigmoid", ["0.100000"; "0.100000"; "0.100000"; "0.100000"]); ("sigmoid", ["0.100000"; "0.100000"; "0.100000"; "0.100000"])]; [("sigmoid", ["0.200001"; "0.200000"; "0.200000"; "0.200000"; "0.200000"]); ("sigmoid", ["0.200001"; "0.200000"; "0.200000"; "0.200000"; "0.200000"]); ("sigmoid", ["0.200001"; "0.200000"; "0.200000"; "0.200000"; "0.200000"]); ("sigmoid", ["0.200001"; "0.200000"; "0.200000"; "0.200000"; "0.200000"]); ("sigmoid", ["0.200001"; "0.200000"; "0.200000"; "0.200000"; "0.200000"])]; [("sigmoid", ["0.300022"; "0.300014"; "0.300014"; "0.300014"; "0.300014"; "0.300014"]); ("sigmoid", ["0.299988"; "0.299992"; "0.299992"; "0.299992"; "0.299992"; "0.299992"])]]
 
@@ -201,7 +201,7 @@ type ``neuron tests``() =
                     learnRate
                     input
                     expOutput
-                    network
+                    network false
         |> networkEq
                 [ [ ("sigmoid", [ "0.100000"; "0.100000"; "0.100000"; "0.100000" ]);
                     ("sigmoid", [ "0.100000"; "0.100000"; "0.100000"; "0.100000" ]);

@@ -188,7 +188,33 @@ module NeuralNetwork =
             : List<float> =
             throwIfInputNotMatch(network, inputValues)
             let input = LazyList.ofList inputValues
-            Network.output input network
+            Network.output input network false
+            |> LazyList.toList
+
+    /// <summary>
+    /// Makes a prediction for the given input values in parallel.
+    /// </summary>
+    /// <param name="network">The neural network.</param>
+    /// <param name="inputValues">
+    /// One value per input node, matching the size of the input layer.
+    /// </param>
+    /// <returns>
+    /// One value per output node, matching the size of the output layer.
+    /// </returns>
+    /// <remarks>
+    /// Useful for networks with large layers. For small networks
+    /// <c>prediction</c> is usually faster.
+    /// </remarks>
+    /// <exception cref="T:Synapses.SizeNotMatch">
+    /// Thrown when the input length does not match the input layer size.
+    /// </exception>
+    let parPrediction
+            (network: NeuralNetwork,
+             inputValues: List<float>)
+            : List<float> =
+            throwIfInputNotMatch(network, inputValues)
+            let input = LazyList.ofList inputValues
+            Network.output input network true
             |> LazyList.toList
 
     /// <summary>
@@ -226,7 +252,50 @@ module NeuralNetwork =
                                 input
                                 expOutput
                                 network
+                                false
                LazyList.toList ers
+
+    /// <summary>
+    /// Calculates the backpropagated errors for a single observation in
+    /// parallel without modifying the network weights.
+    /// </summary>
+    /// <param name="network">The neural network.</param>
+    /// <param name="learningRate">
+    /// Learning rate parameter kept for API compatibility with
+    /// <c>fit</c>; the returned error values do not depend on it.
+    /// </param>
+    /// <param name="inputValues">
+    /// One value per input node, matching the size of the input layer.
+    /// </param>
+    /// <param name="expectedOutput">
+    /// One expected value per output node, matching the size of the output
+    /// layer.
+    /// </param>
+    /// <returns>One error value per input node.</returns>
+    /// <remarks>
+    /// Useful for networks with large layers. For small networks
+    /// <c>errors</c> is usually faster.
+    /// </remarks>
+    /// <exception cref="T:Synapses.SizeNotMatch">
+    /// Thrown when the input or expected output length does not match the
+    /// corresponding layer size.
+    /// </exception>
+    let parErrors (network: NeuralNetwork,
+                   learningRate: float,
+                   inputValues: List<float>,
+                   expectedOutput: List<float>)
+                  : List<float> =
+                  throwIfInputNotMatch(network, inputValues)
+                  throwIfExpectedNotMatch(network, expectedOutput)
+                  let input = LazyList.ofList inputValues
+                  let expOutput = LazyList.ofList expectedOutput
+                  let ers = Network.errors
+                                    learningRate
+                                    input
+                                    expOutput
+                                    network
+                                    true
+                  LazyList.toList ers
 
     /// <summary>
     /// Returns a new network with weights adjusted to a single observation.
@@ -260,7 +329,42 @@ module NeuralNetwork =
             throwIfExpectedNotMatch(network, expectedOutput)
             let input = LazyList.ofList inputValues
             let expOutput = LazyList.ofList expectedOutput
-            Network.fitted learningRate input expOutput network
+            Network.fitted learningRate input expOutput network false
+
+    /// <summary>
+    /// Returns a new network with weights adjusted to a single observation in
+    /// parallel.
+    /// </summary>
+    /// <param name="network">The neural network.</param>
+    /// <param name="learningRate">
+    /// Controls how strongly the weights are adjusted.
+    /// </param>
+    /// <param name="inputValues">
+    /// One value per input node, matching the size of the input layer.
+    /// </param>
+    /// <param name="expectedOutput">
+    /// One expected value per output node, matching the size of the output
+    /// layer.
+    /// </param>
+    /// <returns>A new, trained neural network.</returns>
+    /// <remarks>
+    /// Useful for networks with large layers. For small networks <c>fit</c>
+    /// is usually faster.
+    /// </remarks>
+    /// <exception cref="T:Synapses.SizeNotMatch">
+    /// Thrown when the input or expected output length does not match the
+    /// corresponding layer size.
+    /// </exception>
+    let parFit (network: NeuralNetwork,
+                learningRate: float,
+                inputValues: List<float>,
+                expectedOutput: List<float>)
+               : NeuralNetwork =
+               throwIfInputNotMatch(network, inputValues)
+               throwIfExpectedNotMatch(network, expectedOutput)
+               let input = LazyList.ofList inputValues
+               let expOutput = LazyList.ofList expectedOutput
+               Network.fitted learningRate input expOutput network true
 
     /// <summary>
     /// Returns the JSON representation of the network.

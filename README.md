@@ -85,6 +85,24 @@ let fitNetwork =
 `fitNetwork` is a new neural network trained with a single observation. Networks
 are immutable; the original network is not modified.
 
+### Parallel operations
+
+For networks with large layers, use the parallel counterparts of `prediction`,
+`errors`, and `fit`:
+
+```fsharp
+let parallelPrediction =
+    NeuralNetwork.parPrediction(neuralNetwork, inputValues)
+
+let parallelErrors =
+    NeuralNetwork.parErrors(neuralNetwork, learningRate, inputValues, expectedOutput)
+
+let parallelFitNetwork =
+    NeuralNetwork.parFit(neuralNetwork, learningRate, inputValues, expectedOutput)
+```
+
+For small networks, the serial versions are usually faster.
+
 To train a neural network, fit with multiple observations, for example by
 folding over a dataset:
 

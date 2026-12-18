@@ -42,7 +42,7 @@ type ``layer tests``() =
 
     [<Fact>]
     let ``get output``() =
-        Layer.output input layer
+        Layer.output input layer false
         |> LazyList.map (sprintf "%f")
         |> LazyList.toList
         |> should equal
@@ -61,7 +61,7 @@ type ``layer tests``() =
                                 learnRate
                                 input
                                 outWithErrors
-                                layer
+                                layer false
         newLayer
         |> layerEq
                 [ ("sigmoid", [ "-0.237607"; "-0.200000"; "-0.241368"; "-0.282736" ]);
@@ -79,7 +79,7 @@ type ``layer tests``() =
                                 learnRate
                                 input
                                 outWithErrors
-                                layer
+                                layer false
         newLayer
         |> layerEq
                 [ ("sigmoid", [ "-0.200418"; "-0.200000"; "-0.200460"; "-0.200919" ]);
@@ -97,7 +97,7 @@ type ``layer tests``() =
                                 learnRate
                                 input
                                 outWithErrors
-                                layer
+                                layer false
         newLayer
         |> layerEq
                 [ ("sigmoid", [ "-0.200000"; "-0.200000"; "-0.200000"; "-0.200000" ]);
@@ -115,7 +115,7 @@ type ``layer tests``() =
                                 learnRate
                                 input
                                 outWithErrors
-                                layer
+                                layer false
         newLayer
         |> layerEq
                 [ ("sigmoid", [ "-0.201671"; "-0.200000"; "-0.201839"; "-0.203677" ]);
@@ -133,7 +133,7 @@ type ``layer tests``() =
                                 learnRate
                                 input
                                 outWithErrors
-                                layer
+                                layer false
         newLayer
         |> layerEq
                 [ ("sigmoid", [ "-0.200000"; "-0.200000"; "-0.200000"; "-0.200000" ]);
@@ -151,7 +151,7 @@ type ``layer tests``() =
                                 learnRate
                                 input
                                 outWithErrors
-                                layer
+                                layer false
         errors
         |> LazyList.map (sprintf "%f")
         |> LazyList.toList
@@ -167,7 +167,7 @@ type ``layer tests``() =
                                 learnRate
                                 input
                                 outWithErrors
-                                layer
+                                layer false
         errors
         |> LazyList.map (sprintf "%f")
         |> LazyList.toList
@@ -183,7 +183,7 @@ type ``layer tests``() =
                                 learnRate
                                 input
                                 outWithErrors
-                                layer
+                                layer false
         errors
         |> LazyList.map (sprintf "%f")
         |> LazyList.toList
