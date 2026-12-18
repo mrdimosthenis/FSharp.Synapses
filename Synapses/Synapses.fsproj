@@ -6,13 +6,16 @@
         <Authors>Dimosthenis Michailidis</Authors>
         <Description>A lightweight library for neural networks that runs anywhere</Description>
         <RepositoryUrl>https://github.com/mrdimosthenis/FSharp.Synapses</RepositoryUrl>
+        <RepositoryBranch>master</RepositoryBranch>
         <PackageTags>neural-network;machine-learning;deep-learning;cross-platform;fsharp</PackageTags>
         <OutputType>Library</OutputType>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageVersion>7.4.1</PackageVersion>
         <TargetFramework>netstandard2.0</TargetFramework>
-        <PackageProjectUrl>https://github.com/mrdimosthenis/FSharp.Synapses</PackageProjectUrl>
+        <PackageProjectUrl>https://mrdimosthenis.github.io/FSharp.Synapses/</PackageProjectUrl>
         <PackageReadmeFile>README.md</PackageReadmeFile>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <FsDocsReleaseNotesLink>https://github.com/mrdimosthenis/FSharp.Synapses/releases</FsDocsReleaseNotesLink>
     </PropertyGroup>
 
     <ItemGroup>

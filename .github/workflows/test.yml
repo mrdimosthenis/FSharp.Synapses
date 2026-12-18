@@ -17,7 +17,11 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: "10.0.405"
+      - name: Restore tools
+        run: dotnet tool restore
       - name: Run tests
         run: dotnet test FSharp.Synapses.sln --configuration Release
       - name: Build package
         run: dotnet pack Synapses/Synapses.fsproj --configuration Release --output artifacts
+      - name: Build documentation
+        run: dotnet fsdocs build --properties Configuration=Release

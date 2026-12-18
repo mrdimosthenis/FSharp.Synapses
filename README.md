@@ -3,7 +3,10 @@
 A plug-and-play **neural networks** library written in **F#**!
 
 [![NuGet](https://img.shields.io/nuget/v/Synapses.svg)](https://www.nuget.org/packages/Synapses)
+[![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue.svg)](https://mrdimosthenis.github.io/FSharp.Synapses/)
 [![GitHub](https://img.shields.io/badge/source-GitHub-181717.svg)](https://github.com/mrdimosthenis/FSharp.Synapses)
+
+API documentation: <https://mrdimosthenis.github.io/FSharp.Synapses/>
 
 ## Installation
 

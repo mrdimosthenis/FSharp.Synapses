@@ -1,3 +1,4 @@
+/// <exclude/>
 module Synapses.Model.NetElems.Activation
 
 open System

@@ -1,3 +1,4 @@
+/// <exclude/>
 module Synapses.Model.Neuron
 
 open FSharpx.Collections

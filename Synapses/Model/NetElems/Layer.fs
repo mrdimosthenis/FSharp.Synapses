@@ -1,3 +1,4 @@
+/// <exclude/>
 module Synapses.Model.Layer
 
 open FSharpx.Collections

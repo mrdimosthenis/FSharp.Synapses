@@ -3,6 +3,9 @@ obj/
 TestResults/
 artifacts/
 packages/
+.fsdocs/
+output/
+tmp/
 .vs/
 .idea/
 *.user

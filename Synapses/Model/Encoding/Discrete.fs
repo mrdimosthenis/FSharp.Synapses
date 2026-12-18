@@ -1,3 +1,4 @@
+/// <exclude/>
 module Synapses.Model.Encoding.Discrete
 
 open FSharpx.Collections
