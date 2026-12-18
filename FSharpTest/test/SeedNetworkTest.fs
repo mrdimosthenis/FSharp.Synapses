@@ -47,10 +47,10 @@ type ``seed network tests``() =
                                 expectedOutput
                             )
         |> should equal
-            [ -0.003276283081564106
-              -0.0018429092333798096
-              -0.0016745443221013116
-              -0.0015601332406100115 ]
+            [ 0.00057174557103179847
+              0.0035438564676314654
+              0.00017426222007306752
+              -0.0025433745563363573 ]
     
     [<Fact>]
     let ``neural network zero errors``() =
@@ -74,4 +74,4 @@ type ``seed network tests``() =
     let ``fit neural network prediction``() =
         NeuralNetwork.prediction(fitNetwork, inputValues)
         |> should equal
-            [ 0.486524197649693; 0.6376023985716912; 0.6788699738913898 ]
+            [ 0.48868262333154577; 0.636627472159631; 0.67714648170011993 ]

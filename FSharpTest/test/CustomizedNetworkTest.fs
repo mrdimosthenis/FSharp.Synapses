@@ -67,10 +67,10 @@ type ``customized network tests``() =
                                 expectedOutput
                             )
         |> should equal
-            [ -0.18229373795952453
-              -0.10254022760223255
-              -0.09317233470223055
-              -0.086806455078946 ]
+            [ 0.14495700304044301
+              0.11960218732357267
+              -0.020697751199962006
+              0.16262549411136246 ]
 
     [<Fact>]
     let ``neural network zero errors``() =
@@ -95,7 +95,7 @@ type ``customized network tests``() =
     let ``fit neural network prediction``() =
         NeuralNetwork.prediction(fitNeuralNetwork, inputValues)
         |> should equal
-            [ -0.0061094645547436445; -0.1770428172237149; 0.6087944183600162 ]
+            [ 0.042739578764603055; -0.15125974009365789; 0.56323632123593514 ]
     
     [<Fact>]
     let ``neural network to svg``() =

@@ -43,7 +43,10 @@ let backPropagated
                  |> neuron.activationF.inverse
                  |> neuron.activationF.deriv
                  |> (*) diff
-    let inDiffs = LazyList.map ((*) common) input
+    let inDiffs =
+        neuron.weights
+        |> LazyList.tail
+        |> LazyList.map (fun w -> w * common)
     let newWeights = neuron.weights
                      |> LazyList.map2
                          (fun x w ->

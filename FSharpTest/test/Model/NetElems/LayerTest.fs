@@ -155,7 +155,7 @@ type ``layer tests``() =
         errors
         |> LazyList.map (sprintf "%f")
         |> LazyList.toList
-        |> should equal [ "0.000000"; "0.022982"; "0.045964" ]
+        |> should equal [ "-0.004179"; "-0.004179"; "-0.004179" ]
 
     [<Fact>]
     let ``back propagated errors of small errors``() =
@@ -171,7 +171,7 @@ type ``layer tests``() =
         errors
         |> LazyList.map (sprintf "%f")
         |> LazyList.toList
-        |> should equal [ "0.000000"; "-0.004596"; "-0.009193" ]
+        |> should equal [ "0.000836"; "0.000836"; "0.000836" ]
 
     [<Fact>]
     let ``back propagated errors of zero errors``() =

@@ -177,7 +177,7 @@ type ``neuron tests``() =
         errors
         |> LazyList.map (sprintf "%f")
         |> LazyList.toList
-        |> should equal [ "0.000000"; "0.206839"; "0.413679" ]
+        |> should equal [ "-0.037607"; "-0.037607"; "-0.037607" ]
 
     [<Fact>]
     let ``back propagated errors of small diff``() =
@@ -192,7 +192,7 @@ type ``neuron tests``() =
         errors
         |> LazyList.map (sprintf "%f")
         |> LazyList.toList
-        |> should equal [ "0.000000"; "0.000230"; "0.000460" ]
+        |> should equal [ "-0.000042"; "-0.000042"; "-0.000042" ]
 
     [<Fact>]
     let ``back propagated errors of zero diff``() =
@@ -207,7 +207,7 @@ type ``neuron tests``() =
         errors
         |> LazyList.map (sprintf "%f")
         |> LazyList.toList
-        |> should equal [ "0.000000"; "0.000000"; "0.000000" ]
+        |> should equal [ "-0.000000"; "-0.000000"; "-0.000000" ]
 
     [<Fact>]
     let ``back propagated errors of negative diff``() =
@@ -222,4 +222,4 @@ type ``neuron tests``() =
         errors
         |> LazyList.map (sprintf "%f")
         |> LazyList.toList
-        |> should equal [ "-0.000000"; "-0.034473"; "-0.068946" ]
+        |> should equal [ "0.006268"; "0.006268"; "0.006268" ]
