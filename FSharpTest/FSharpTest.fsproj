@@ -10,6 +10,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <Compile Include="test\TestHelpers.fs" />
         <Compile Include="test\Model\Encoding\PreprocessorTest.fs" />
         <Compile Include="test\Model\MathematicsTest.fs" />
         <Compile Include="test\Model\NetElems\Utilities.fs" />

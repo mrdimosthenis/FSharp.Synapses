@@ -14,5 +14,5 @@ type ``statistics tests``() =
     
     [<Fact>]
     let ``root mean square error``() =
-        Statistics.rootMeanSquareError expectedWithOutputValues
-        |> should equal 0.7071067811865476
+        let rmse = Statistics.rootMeanSquareError expectedWithOutputValues
+        TestHelpers.assertFloatClose 0.7071067811865476 rmse

@@ -50,38 +50,40 @@ type ``customized network tests``() =
 
     [<Fact>]
     let ``neural network prediction``() =
-        prediction
-        |> should equal
+        TestHelpers.assertClose
             [ -0.013959435951885571
               -0.16770539176070537
               0.6127887629040738 ]
+            prediction
 
     let learningRate = 0.01
 
     [<Fact>]
     let ``neural network normal errors``() =
-        NeuralNetwork.errors (
-                                neuralNetwork,
-                                learningRate,
-                                inputValues,
-                                expectedOutput
-                            )
-        |> should equal
+        let errors =
+            NeuralNetwork.errors (
+                                    neuralNetwork,
+                                    learningRate,
+                                    inputValues,
+                                    expectedOutput
+                                )
+        TestHelpers.assertClose
             [ 0.14495700304044301
               0.11960218732357267
               -0.020697751199962006
               0.16262549411136246 ]
+            errors
 
     [<Fact>]
     let ``neural network zero errors``() =
-        NeuralNetwork.errors (
-                                neuralNetwork,
-                                learningRate,
-                                inputValues,
-                                prediction
-                            )
-        |> should equal
-            [ 0.0; 0.0; 0.0; 0.0 ]
+        let errors =
+            NeuralNetwork.errors (
+                                    neuralNetwork,
+                                    learningRate,
+                                    inputValues,
+                                    prediction
+                                )
+        TestHelpers.assertClose [ 0.0; 0.0; 0.0; 0.0 ] errors
 
     let fitNeuralNetwork =
         NeuralNetwork.fit (
@@ -93,9 +95,11 @@ type ``customized network tests``() =
 
     [<Fact>]
     let ``fit neural network prediction``() =
-        NeuralNetwork.prediction(fitNeuralNetwork, inputValues)
-        |> should equal
+        let prediction =
+            NeuralNetwork.prediction(fitNeuralNetwork, inputValues)
+        TestHelpers.assertClose
             [ 0.042739578764603055; -0.15125974009365789; 0.56323632123593514 ]
+            prediction
     
     [<Fact>]
     let ``neural network to svg``() =

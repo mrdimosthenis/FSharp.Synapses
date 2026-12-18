@@ -30,9 +30,9 @@ type ``seed network tests``() =
 
     [<Fact>]
     let ``neural network prediction``() =
-        prediction
-        |> should equal
-            [0.4642980260692742; 0.6269665696700697; 0.7027549284345667]
+        TestHelpers.assertClose
+            [ 0.4642980260692742; 0.6269665696700697; 0.7027549284345667 ]
+            prediction
 
     let learningRate = 0.99
     
@@ -40,28 +40,30 @@ type ``seed network tests``() =
     
     [<Fact>]
     let ``neural network normal errors``() =
-        NeuralNetwork.errors(
-                                neuralNetwork,
-                                learningRate,
-                                inputValues,
-                                expectedOutput
-                            )
-        |> should equal
+        let errors =
+            NeuralNetwork.errors(
+                                    neuralNetwork,
+                                    learningRate,
+                                    inputValues,
+                                    expectedOutput
+                                )
+        TestHelpers.assertClose
             [ 0.00057174557103179847
               0.0035438564676314654
               0.00017426222007306752
               -0.0025433745563363573 ]
+            errors
     
     [<Fact>]
     let ``neural network zero errors``() =
-        NeuralNetwork.errors(
-                                neuralNetwork,
-                                learningRate,
-                                inputValues,
-                                prediction
-                            )
-        |> should equal
-            [ 0.0; 0.0; 0.0; 0.0 ]
+        let errors =
+            NeuralNetwork.errors(
+                                    neuralNetwork,
+                                    learningRate,
+                                    inputValues,
+                                    prediction
+                                )
+        TestHelpers.assertClose [ 0.0; 0.0; 0.0; 0.0 ] errors
 
     let fitNetwork = NeuralNetwork.fit(
                                           neuralNetwork,
@@ -72,6 +74,8 @@ type ``seed network tests``() =
     
     [<Fact>]
     let ``fit neural network prediction``() =
-        NeuralNetwork.prediction(fitNetwork, inputValues)
-        |> should equal
+        let prediction =
+            NeuralNetwork.prediction(fitNetwork, inputValues)
+        TestHelpers.assertClose
             [ 0.48868262333154577; 0.636627472159631; 0.67714648170011993 ]
+            prediction

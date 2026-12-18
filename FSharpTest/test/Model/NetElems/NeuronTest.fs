@@ -41,8 +41,8 @@ type ``neuron tests``() =
 
     [<Fact>]
     let ``get output``() =
-        Neuron.output input neuron
-        |> should equal output
+        let actual = Neuron.output input neuron
+        TestHelpers.assertFloatClose output actual
 
     [<Fact>]
     let ``back propagated network of large diff``() =

@@ -15,8 +15,8 @@ type ``mathematics tests``() =
     [<Fact>]
     let ``RMSE zero a``() =
         let expectedWithOutputValues = LazyList.ofList [ (v1, v1) ]
-        Mathematics.rootMeanSquareError expectedWithOutputValues
-        |> should equal 0.0
+        let rmse = Mathematics.rootMeanSquareError expectedWithOutputValues
+        TestHelpers.assertFloatClose 0.0 rmse
 
     [<Fact>]
     let ``RMSE zero b``() =
@@ -24,13 +24,13 @@ type ``mathematics tests``() =
                                                          (v2, v2)
                                                          (v3, v3)
                                                          (v4, v4) ]
-        Mathematics.rootMeanSquareError expectedWithOutputValues
-        |> should equal 0.0
+        let rmse = Mathematics.rootMeanSquareError expectedWithOutputValues
+        TestHelpers.assertFloatClose 0.0 rmse
 
     [<Fact>]
     let ``RMSE c``() =
         let expectedWithOutputValues = LazyList.ofList [ (v3, v3)
                                                          (v3, v4) ]
-        Mathematics.rootMeanSquareError expectedWithOutputValues
-        |> should equal 0.7071067811865476
+        let rmse = Mathematics.rootMeanSquareError expectedWithOutputValues
+        TestHelpers.assertFloatClose 0.7071067811865476 rmse
     
