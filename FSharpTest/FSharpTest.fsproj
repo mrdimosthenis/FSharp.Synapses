@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFramework>netcoreapp3.0</TargetFramework>
-
+        <TargetFramework>net10.0</TargetFramework>
         <IsPackable>false</IsPackable>
+        <IsTestProject>true</IsTestProject>
         <GenerateProgramFile>false</GenerateProgramFile>
         <AssemblyName>FSharpTest</AssemblyName>
         <RootNamespace>FSharpTest</RootNamespace>
@@ -20,17 +20,25 @@
         <Compile Include="test\CustomizedNetworkTest.fs" />
         <Compile Include="test\PreprocessorTest.fs" />
         <Compile Include="test\StatisticsTest.fs" />
+        <Compile Include="test\ValidationTest.fs" />
         <Compile Include="Program.fs" />
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Synapses" Version="7.4.1" />
-        <PackageReference Include="FSharp.Data" Version="3.3.3" />
-        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="16.4.0" />
-        <PackageReference Include="xunit" Version="2.4.1" />
-        <PackageReference Include="xunit.runner.visualstudio" Version="2.4.1" />
-        <PackageReference Include="coverlet.collector" Version="1.1.0" />
-        <PackageReference Include="FsUnit.xUnit" Version="4.0.4" />
+        <Content Include="..\resources\drawing.svg" Link="resources\drawing.svg" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="..\resources\mnist.csv" Link="resources\mnist.csv" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="..\resources\network.json" Link="resources\network.json" CopyToOutputDirectory="PreserveNewest" />
+        <Content Include="..\resources\preprocessor.json" Link="resources\preprocessor.json" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Synapses\Synapses.fsproj" />
+        <PackageReference Include="FSharp.Data" Version="8.2.1" />
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+        <PackageReference Include="xunit" Version="2.9.3" />
+        <PackageReference Include="xunit.runner.visualstudio" Version="4.0.2" />
+        <PackageReference Include="coverlet.collector" Version="10.1.1" />
+        <PackageReference Include="FsUnit.xUnit" Version="6.0.1" />
     </ItemGroup>
 
 </Project>

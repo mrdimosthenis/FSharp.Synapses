@@ -1,0 +1,23 @@
+name: Test
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "10.0.405"
+      - name: Run tests
+        run: dotnet test FSharp.Synapses.sln --configuration Release
+      - name: Build package
+        run: dotnet pack Synapses/Synapses.fsproj --configuration Release --output artifacts

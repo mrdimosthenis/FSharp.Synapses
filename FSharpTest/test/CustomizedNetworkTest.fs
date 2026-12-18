@@ -33,12 +33,13 @@ type ``customized network tests``() =
         |> should equal justCreatedNeuralNetworkJson
 
     let neuralNetwork =
-        "../../../../../resources/network.json"
+        System.IO.Path.Combine(System.AppContext.BaseDirectory, "resources", "network.json")
         |> System.IO.File.ReadAllText
         |> NeuralNetwork.ofJson
     
     let neuralNetworkSvg =
-        System.IO.File.ReadAllText "../../../../../resources/drawing.svg"
+        System.IO.Path.Combine(System.AppContext.BaseDirectory, "resources", "drawing.svg")
+        |> System.IO.File.ReadAllText
 
     let inputValues = [ 1.0; 0.5625; 0.511111; 0.47619 ]
 

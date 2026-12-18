@@ -1,169 +1,230 @@
 # Synapses
 
-A plug-and-play library for **neural networks** written in **F#**!
+A plug-and-play **neural networks** library written in **F#**!
 
-```fsharp
-// run
+[![NuGet](https://img.shields.io/nuget/v/Synapses.svg)](https://www.nuget.org/packages/Synapses)
+[![GitHub](https://img.shields.io/badge/source-GitHub-181717.svg)](https://github.com/mrdimosthenis/FSharp.Synapses)
+
+## Installation
+
+```bash
 dotnet add package Synapses --version 7.4.1
-// in the directory of your project
 ```
+
+The library targets `netstandard2.0`, so it can be used from .NET Framework,
+.NET Core, and modern .NET applications.
 
 ## Neural Network
 
 ### Create a neural network
 
-Import `Synapses`, call `NeuralNetwork.init` and provide the size of each _layer_.
+Open `Synapses`, call `NeuralNetwork.initWithSeed`, and provide the size of each
+_layer_.
 
 ```fsharp
 open Synapses
-let layers = [4; 6; 5; 3]
-let neuralNetwork = NeuralNetwork.init(layers)
+
+let layers = [ 4; 6; 5; 3 ]
+let inputValues = [ 1.0; 0.5625; 0.511111; 0.47619 ]
+let neuralNetwork = NeuralNetwork.initWithSeed(1000, layers)
 ```
 
-`neuralNetwork` has 4 layers. The first layer has 4 input nodes and the last layer has 3 output nodes.
-There are 2 hidden layers with 6 and 5 neurons respectively.
+`neuralNetwork` has 4 layers. The first layer has 4 input nodes and the last
+layer has 3 output nodes. There are 2 hidden layers with 6 and 5 neurons
+respectively.
+
+`NeuralNetwork.init layers` creates a randomly initialized network with sigmoid
+activation functions. `NeuralNetwork.initWithSeed(seed, layers)` is
+deterministic and useful for tests and reproducible experiments.
 
 ### Get a prediction
 
 ```fsharp
-let inputValues = [1.0; 0.5625; 0.511111; 0.47619]
 let prediction =
-        NeuralNetwork.prediction(neuralNetwork, inputValues)
+    NeuralNetwork.prediction(neuralNetwork, inputValues)
 ```
 
-`prediction` should be something like `[ 0.8296, 0.6996, 0.4541 ]`.
+`prediction` should be something like `[ 0.8296; 0.6996; 0.4541 ]`.
 
-Note that the lengths of inputValues and prediction equal to the sizes of input and output layers respectively.
+The lengths of `inputValues` and `prediction` equal the sizes of the input and
+output layers respectively. A size mismatch raises `SizeNotMatch`.
+
+### Get the errors
+
+`NeuralNetwork.errors` back-propagates the error for an observation without
+changing the network:
+
+```fsharp
+let learningRate = 0.5
+let expectedOutput = [ 0.0; 1.0; 0.0 ]
+
+let errors =
+    NeuralNetwork.errors(
+        neuralNetwork,
+        learningRate,
+        inputValues,
+        expectedOutput
+    )
+```
 
 ### Fit network
 
 ```fsharp
-let learningRate = 0.5
-let expectedOutput = [0.0; 1.0; 0.0]
 let fitNetwork =
-        NeuralNetwork.fit(
-            neuralNetwork,
-            learningRate,
-            inputValues,
-            expectedOutput
-        )
+    NeuralNetwork.fit(
+        neuralNetwork,
+        learningRate,
+        inputValues,
+        expectedOutput
+    )
 ```
 
-`fitNetwork` is a new neural network trained with a single observation.
+`fitNetwork` is a new neural network trained with a single observation. Networks
+are immutable; the original network is not modified.
 
-To train a neural network, you should fit with multiple datapoints
+To train a neural network, fit with multiple observations, for example by
+folding over a dataset:
+
+```fsharp
+let dataset =
+    [ ([ 1.0; 0.5625; 0.511111; 0.47619 ], [ 0.0; 1.0; 0.0 ])
+      ([ 0.2; 0.4; 0.6; 0.8 ], [ 1.0; 0.0; 0.0 ])
+      ([ 0.8; 0.6; 0.4; 0.2 ], [ 0.0; 0.0; 1.0 ]) ]
+
+let trainedNetwork =
+    dataset
+    |> List.fold (fun current (inputValues, expectedOutput) ->
+        NeuralNetwork.fit(current, 0.1, inputValues, expectedOutput)
+    ) neuralNetwork
+```
 
 ### Create a customized neural network
 
-The _activation function_ of the neurons created with `NeuralNetwork.init`, is a sigmoid one.
-If you want to customize the _activation functions_ and the _weight distribution_, call `NeuralNetwork.customizedInit`.
+The activation function of the neurons created with `NeuralNetwork.init` is
+sigmoid. To customize the activation functions and weight distribution, call
+`NeuralNetwork.customizedInit`.
 
 ```fsharp
-let activationF (layerIndex: int)
-        : ActivationFunction =
-        match layerIndex with
-        | 0 -> ActivationFunction.sigmoid
-        | 1 -> ActivationFunction.tanh
-        | 2 -> ActivationFunction.leakyReLU
-        | _ -> ActivationFunction.identity
+open Synapses
+open System
 
-let weightInitF (_layerIndex: int): float =
-        1.0 - 2.0 * System.Random().NextDouble()
+let activationF (layerIndex: int) : ActivationFunction =
+    match layerIndex with
+    | 0 -> ActivationFunction.sigmoid
+    | 1 -> ActivationFunction.tanh
+    | 2 -> ActivationFunction.leakyReLU
+    | _ -> ActivationFunction.identity
+
+let rnd = Random(1000)
+
+let weightInitF (_layerIndex: int) : float =
+    1.0 - 2.0 * rnd.NextDouble()
 
 let customizedNetwork =
-        NeuralNetwork.customizedInit(
-            layers,
-            activationF,
-            weightInitF
-        )
+    NeuralNetwork.customizedInit(
+        layers,
+        activationF,
+        weightInitF
+    )
 ```
+
+Available activation functions are `ActivationFunction.sigmoid`,
+`ActivationFunction.identity`, `ActivationFunction.tanh`, and
+`ActivationFunction.leakyReLU`.
 
 ## Visualization
 
-Call `NeuralNetwork.toSvg` to take a brief look at its _svg drawing_.
+Call `NeuralNetwork.toSvg` to take a brief look at the network's _SVG drawing_.
 
 ![Network Drawing](https://github.com/mrdimosthenis/FSharp.Synapses/blob/master/network-drawing.png?raw=true)
 
-The color of each neuron depends on its _activation function_
-while the transparency of the synapses depends on their _weight_.
+The color of each neuron depends on its _activation function_ while the
+transparency of the synapses depends on their _weight_.
 
 ```fsharp
-let svg = NeuralNetwork.toSvg(customizedNetwork)
+let svg = NeuralNetwork.toSvg customizedNetwork
 ```
 
 ## Save and load a neural network
 
-JSON instances are **compatible** across platforms!
-We can generate, train and save a neural network in Python
-and then load and make predictions in Javascript!
+JSON instances are **compatible across platforms**. A network can be generated,
+trained and saved in another Synapses implementation and loaded in F#.
 
 ### toJson
 
-Call `NeuralNetwork.toJson` on a neural network and get a string representation of it.
-Use it as you like. Save `json` in the file system or insert into a database table.
+Call `NeuralNetwork.toJson` on a neural network to get a JSON string
+representation of it. Save `json` in the file system or insert it into a
+database table.
 
 ```fsharp
-let loadedNetwork = NeuralNetwork.ofJson(json)
+let json = NeuralNetwork.toJson customizedNetwork
 ```
 
-As the name suggests, `NeuralNetwork.ofJson` turns a json string into a neural network.
+### ofJson
+
+```fsharp
+let loadedNetwork = NeuralNetwork.ofJson json
+```
+
+`NeuralNetwork.ofJson` turns a JSON string into a neural network.
 
 ## Encoding and decoding
 
-_One hot encoding_ is a process that turns discrete attributes into a list of _0.0_ and _1.0_.
-_Minmax normalization_ scales continuous attributes into values between _0.0_ and _1.0_.
-You can use `DataPreprocessor` for datapoint encoding and decoding.
+_One hot encoding_ turns discrete attributes into lists of `0.0` and `1.0`.
+_Minmax normalization_ scales continuous attributes into values between `0.0`
+and `1.0`. Use `DataPreprocessor` for datapoint encoding and decoding.
 
-The first parameter of `DataPreprocessor.init` is a list of tuples _(attributeName, discreteOrNot)_.
+The first parameter of `DataPreprocessor.init` is a list of tuples
+_(attributeName, discreteOrNot)_.
 
 ```fsharp
 let setosaDatapoint =
-        Map.ofList
-            [ ("petal_length", "1.5")
-              ("petal_width", "0.1")
-              ("sepal_length", "4.9")
-              ("sepal_width", "3.1")
-              ("species", "setosa") ]
+    Map.ofList
+        [ ("petal_length", "1.5")
+          ("petal_width", "0.1")
+          ("sepal_length", "4.9")
+          ("sepal_width", "3.1")
+          ("species", "setosa") ]
 
 let versicolorDatapoint =
-        Map.ofList
-            [ ("petal_length", "3.8")
-              ("petal_width", "1.1")
-              ("sepal_length", "5.5")
-              ("sepal_width", "2.4")
-              ("species", "versicolor") ]
+    Map.ofList
+        [ ("petal_length", "3.8")
+          ("petal_width", "1.1")
+          ("sepal_length", "5.5")
+          ("sepal_width", "2.4")
+          ("species", "versicolor") ]
 
 let virginicaDatapoint =
-        Map.ofList
-            [ ("petal_length", "6.0")
-              ("petal_width", "2.2")
-              ("sepal_length", "5.0")
-              ("sepal_width", "1.5")
-              ("species", "virginica") ]
+    Map.ofList
+        [ ("petal_length", "6.0")
+          ("petal_width", "2.2")
+          ("sepal_length", "5.0")
+          ("sepal_width", "1.5")
+          ("species", "virginica") ]
 
-let dataset = Seq.ofList
-                [ setosaDatapoint
-                  versicolorDatapoint
-                  virginicaDatapoint ]
-                
+let dataset =
+    [ setosaDatapoint
+      versicolorDatapoint
+      virginicaDatapoint ]
+
 let dataPreprocessor =
-        DataPreprocessor.init(
-             [ ("petal_length", false)
-               ("petal_width", false)
-               ("sepal_length", false)
-               ("sepal_width", false)
-               ("species", true) ],
-             dataset
-        )
+    DataPreprocessor.init(
+        [ ("petal_length", false)
+          ("petal_width", false)
+          ("sepal_length", false)
+          ("sepal_width", false)
+          ("species", true) ],
+        dataset
+    )
 
 let encodedDatapoints =
-        Seq.map (fun datapoint ->
-                    DataPreprocessor.encodedDatapoint(dataPreprocessor, datapoint)
-                )
-                dataset
+    dataset
+    |> Seq.map (fun datapoint ->
+        DataPreprocessor.encodedDatapoint(dataPreprocessor, datapoint)
+    )
 ```
 
-`encodedDatapoints` equals to:
+`encodedDatapoints` is:
 
 ```json
 [ [ 0.0     , 0.0     , 0.0     , 1.0     , 0.0, 0.0, 1.0 ],
@@ -171,18 +232,43 @@ let encodedDatapoints =
   [ 1.0     , 1.0     , 0.166667, 0.0     , 1.0, 0.0, 0.0 ] ]
 ```
 
-Save and load the preprocessor by calling `DataPreprocessor.toJson` and `DataPreprocessor.ofJson`.
+Decode an encoded datapoint back to its string-valued map:
+
+```fsharp
+let encoded = DataPreprocessor.encodedDatapoint(dataPreprocessor, setosaDatapoint)
+let decoded = DataPreprocessor.decodedDatapoint(dataPreprocessor, encoded)
+```
+
+The attribute order in the encoded list follows the order passed to
+`DataPreprocessor.init`. Discrete values are discovered from the dataset and
+preserved in the serialized JSON. Pass a `seq` of datapoints as the second
+argument; the sequence is consumed once to compute one-hot values and min/max
+ranges.
+
+Save and load the preprocessor by calling `DataPreprocessor.toJson` and
+`DataPreprocessor.ofJson`.
 
 ## Evaluation
 
-To evaluate a neural network, you can call `Statistics.rootMeanSquareError` and provide the expected and predicted values.
+To evaluate a neural network, call `Statistics.rootMeanSquareError` and provide
+the expected and predicted values.
 
 ```fsharp
 let expectedWithOutputValues =
-        Seq.ofList [ ( [ 0.0; 0.0; 1.0], [ 0.0; 0.0; 1.0] )
-                     ( [ 0.0; 0.0; 1.0], [ 0.0; 1.0; 1.0] ) ]
+    [ ([ 0.0; 0.0; 1.0 ], [ 0.0; 0.0; 1.0 ])
+      ([ 0.0; 0.0; 1.0 ], [ 0.0; 1.0; 1.0 ]) ]
 
-let rmse = Statistics.rootMeanSquareError(
-                        expectedWithOutputValues
-)
+let rmse =
+    Statistics.rootMeanSquareError expectedWithOutputValues
 ```
+
+## Development
+
+The library targets .NET Standard 2.0 and the test project targets .NET 10.
+
+```bash
+dotnet test FSharp.Synapses.sln
+dotnet pack Synapses/Synapses.fsproj --configuration Release
+```
+
+The SDK version is pinned in `global.json` and `.tool-versions`.

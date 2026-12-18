@@ -2,17 +2,17 @@
 
     <PropertyGroup>
         <IsPackable>true</IsPackable>
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
         <Title>Synapses</Title>
         <Authors>Dimosthenis Michailidis</Authors>
         <Description>A lightweight library for neural networks that runs anywhere</Description>
-        <RepositoryUrl>https://github.com/mrdimosthenis/Synapses</RepositoryUrl>
-        <PackageTags>neural-network;machine-learning;deep-learning;cross-platform</PackageTags>
+        <RepositoryUrl>https://github.com/mrdimosthenis/FSharp.Synapses</RepositoryUrl>
+        <PackageTags>neural-network;machine-learning;deep-learning;cross-platform;fsharp</PackageTags>
         <OutputType>Library</OutputType>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <PackageVersion>7.4.1</PackageVersion>
         <TargetFramework>netstandard2.0</TargetFramework>
-        <PackageProjectUrl>https://mrdimosthenis.github.io/Synapses</PackageProjectUrl>
+        <PackageProjectUrl>https://github.com/mrdimosthenis/FSharp.Synapses</PackageProjectUrl>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
     </PropertyGroup>
 
     <ItemGroup>
@@ -30,8 +30,12 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="FSharpx.Collections" Version="2.1.3" />
-        <PackageReference Include="Newtonsoft.Json" Version="12.0.3" />
+        <None Include="..\README.md" Pack="true" PackagePath="/" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="FSharpx.Collections" Version="3.1.0" />
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     </ItemGroup>
 
 </Project>
