@@ -11,7 +11,7 @@ API documentation: <https://mrdimosthenis.github.io/FSharp.Synapses/>
 ## Installation
 
 ```bash
-dotnet add package Synapses --version 8.0.0-rc.2
+dotnet add package Synapses --version 8.0.0
 ```
 
 The library targets `netstandard2.0`, so it can be used from .NET Framework,

@@ -10,7 +10,7 @@
         <PackageTags>neural-network;machine-learning;deep-learning;cross-platform;fsharp</PackageTags>
         <OutputType>Library</OutputType>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
-        <PackageVersion>8.0.0-rc.2</PackageVersion>
+        <PackageVersion>8.0.0</PackageVersion>
         <TargetFramework>netstandard2.0</TargetFramework>
         <PackageProjectUrl>https://mrdimosthenis.github.io/FSharp.Synapses/</PackageProjectUrl>
         <PackageReadmeFile>README.md</PackageReadmeFile>
